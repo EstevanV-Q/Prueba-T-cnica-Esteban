@@ -44,7 +44,12 @@ const resources = {
         "chooseNumber": "Choose a number (0-36)",
         "placeBetAndSpin": "Place Bet & Spin",
         "spinning": "Spinning...",
-        "betExceedsBalance": "You cannot bet more than your available balance."
+        "betExceedsBalance": "You cannot bet more than your available balance.",
+        "betOptions": {
+          "color": "Color",
+          "parity": "Parity",
+          "number": "Number"
+        }
       },
       "gameHistory": {
         "spinHistory": "Spin History",
@@ -120,7 +125,7 @@ const resources = {
     }
   },
   es: {
-    "translation": {
+    translation: {
       "playerSetup": {
         "title": "Vegas Edge",
         "description": "Bienvenido al juego clásico de la Ruleta. Por favor, configura tu jugador para comenzar.",
@@ -158,7 +163,12 @@ const resources = {
         "chooseNumber": "Elige un número (0-36)",
         "placeBetAndSpin": "Apostar y Girar",
         "spinning": "Girando...",
-        "betExceedsBalance": "No puedes apostar más de tu saldo disponible."
+        "betExceedsBalance": "No puedes apostar más de tu saldo disponible.",
+        "betOptions": {
+          "color": "Color",
+          "parity": "Paridad",
+          "number": "Número"
+        }
       },
       "gameHistory": {
         "spinHistory": "Historial de Giros",
