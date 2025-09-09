@@ -11,6 +11,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
+import RouletteBoard from './roulette-board';
 
 interface BettingControlsProps {
     balance: number;
@@ -180,10 +181,16 @@ export default function BettingControls({ balance, onSpin, isSpinning }: Betting
                                 name="number"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Choose a number (0-36)</FormLabel>
+                                        <FormLabel>Choose a number</FormLabel>
                                         <FormControl>
-                                            <Input type="number" min="0" max="36" placeholder="e.g. 7" {...field} />
+                                            <Input type="hidden" {...field} />
                                         </FormControl>
+                                        <RouletteBoard
+                                            selectedNumber={field.value}
+                                            onNumberSelect={(number) => {
+                                                field.onChange(number);
+                                            }}
+                                        />
                                         <FormMessage />
                                     </FormItem>
                                 )}
