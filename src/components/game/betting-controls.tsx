@@ -43,6 +43,7 @@ export default function BettingControls({ balance, onSpin, isSpinning }: Betting
     });
 
     const betType = form.watch('type');
+    const quickBets = [10, 50, 500];
 
     const onSubmit = (values: z.infer<typeof betSchema>) => {
         if (values.amount > balance) {
@@ -82,6 +83,23 @@ export default function BettingControls({ balance, onSpin, isSpinning }: Betting
                                     <FormControl>
                                         <Input type="number" placeholder="Enter amount" {...field} />
                                     </FormControl>
+                                     <div className="flex gap-2 pt-2">
+                                        {quickBets.map(val => (
+                                            <Button
+                                                key={val}
+                                                type="button"
+                                                variant="outline"
+                                                size="sm"
+                                                className="flex-1"
+                                                onClick={() => {
+                                                    form.setValue('amount', val, { shouldValidate: true });
+                                                    form.clearErrors('amount');
+                                                }}
+                                            >
+                                                ${val}
+                                            </Button>
+                                        ))}
+                                    </div>
                                     <FormMessage />
                                 </FormItem>
                             )}
