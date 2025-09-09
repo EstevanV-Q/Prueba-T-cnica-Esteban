@@ -111,7 +111,11 @@ export default function GameInterface({ playerName, balance, onSave, onEnd, upda
                 <CardTitle className="font-headline text-2xl">Board</CardTitle>
             </CardHeader>
             <CardContent>
-                <RouletteBoard onNumberSelect={() => {}} />
+                <RouletteBoard
+                    onNumberSelect={() => {}}
+                    isSpinning={isSpinning}
+                    winningNumber={winningNumber}
+                />
             </CardContent>
           </Card>
         </div>
