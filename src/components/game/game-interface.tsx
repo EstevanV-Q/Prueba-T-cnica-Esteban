@@ -11,6 +11,7 @@ import { User, Wallet, Save, LogOut, PartyPopper, Frown } from 'lucide-react';
 import RouletteWheel from './roulette-wheel';
 import BettingControls from './betting-controls';
 import GameHistory from './game-history';
+import RouletteBoard from './roulette-board';
 
 interface GameInterfaceProps {
   playerName: string;
@@ -45,12 +46,17 @@ export default function GameInterface({ playerName, balance, onSave, onEnd, upda
     
     setTimeout(() => {
       setWinningNumber(numberDetails);
-      setHistory(prevHistory => [numberDetails, ...prevHistory].slice(0, 20));
-      const resultWinnings = calculateWinnings(bet, numberDetails);
-      setWinnings(resultWinnings);
+      const newHistory = [numberDetails, ...history].slice(0, 20);
+      setHistory(newHistory);
       
+      const resultWinnings = calculateWinnings(bet, numberDetails);
+      let finalWinnings = 0;
       if (resultWinnings > 0) {
-        updateBalance(newBalanceAfterBet + bet.amount + resultWinnings);
+        finalWinnings = bet.amount + resultWinnings; // Return original bet + winnings
+        updateBalance(newBalanceAfterBet + finalWinnings);
+        setWinnings(resultWinnings); // just the profit
+      } else {
+        setWinnings(0);
       }
       
       setIsResultModalOpen(true);
@@ -68,7 +74,7 @@ export default function GameInterface({ playerName, balance, onSave, onEnd, upda
   };
 
   return (
-    <div className="w-full max-w-6xl mx-auto flex flex-col gap-8">
+    <div className="w-full max-w-7xl mx-auto flex flex-col gap-8">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-2">
             <CasinoChipIcon className="h-8 w-8 text-primary" />
@@ -92,18 +98,28 @@ export default function GameInterface({ playerName, balance, onSave, onEnd, upda
 
       <main className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 flex flex-col gap-8">
-          <Card>
+          <Card className="flex flex-col">
             <CardHeader>
               <CardTitle className="font-headline text-2xl">Roulette Table</CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="flex-grow flex items-center justify-center">
               <RouletteWheel isSpinning={isSpinning} winningNumber={winningNumber} />
+            </CardContent>
+          </Card>
+        </div>
+        
+        <div className="flex flex-col gap-8">
+          <BettingControls balance={balance} onSpin={handleSpin} isSpinning={isSpinning} />
+          <Card>
+            <CardHeader>
+                <CardTitle className="font-headline text-2xl">Board</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <RouletteBoard onNumberSelect={() => {}} />
             </CardContent>
           </Card>
           <GameHistory history={history} />
         </div>
-        
-        <BettingControls balance={balance} onSpin={handleSpin} isSpinning={isSpinning} />
       </main>
 
       <Dialog open={isResultModalOpen} onOpenChange={setIsResultModalOpen}>

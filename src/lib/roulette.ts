@@ -31,44 +31,32 @@ export const getNumberProperties = (num: number): RouletteNumber => {
 
 export const calculateWinnings = (bet: Bet, winningNumber: RouletteNumber): number => {
   let payoutMultiplier = 0;
-  let won = false;
-
+  
   switch (bet.type) {
     case 'number':
       if (bet.value === winningNumber.number) {
         payoutMultiplier = 35;
-        won = true;
       }
       break;
     case 'color':
-      if (winningNumber.color === 'green') {
-        won = false;
-        break;
-      }
-      if (bet.value === winningNumber.color) {
+      if (winningNumber.color !== 'green' && bet.value === winningNumber.color) {
         payoutMultiplier = 1;
-        won = true;
       }
       break;
     case 'parity':
-       if (winningNumber.parity === 'none') {
-        won = false;
-        break;
-      }
-      if (bet.value === winningNumber.parity) {
+       if (winningNumber.parity !== 'none' && bet.value === winningNumber.parity) {
         payoutMultiplier = 1;
-        won = true;
       }
       break;
     default:
       return 0;
   }
 
-  if (won) {
+  if (payoutMultiplier > 0) {
     return bet.amount * payoutMultiplier;
   }
   
-  return -bet.amount;
+  return 0; // Loss means 0 winnings, the bet amount is already subtracted.
 };
 
 export const ROULETTE_NUMBERS_ORDER = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
