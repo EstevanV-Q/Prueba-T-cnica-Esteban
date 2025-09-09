@@ -41,35 +41,34 @@ export const calculateWinnings = (bet: Bet, winningNumber: RouletteNumber): numb
       }
       break;
     case 'color':
+      if (winningNumber.color === 'green') {
+        won = false;
+        break;
+      }
       if (bet.value === winningNumber.color) {
         payoutMultiplier = 1;
         won = true;
       }
       break;
     case 'parity':
+       if (winningNumber.parity === 'none') {
+        won = false;
+        break;
+      }
       if (bet.value === winningNumber.parity) {
         payoutMultiplier = 1;
         won = true;
       }
       break;
     default:
-      return -bet.amount;
+      return 0;
   }
 
   if (won) {
     return bet.amount * payoutMultiplier;
-  } else {
-    // on a loss, the original bet amount is lost.
-    // The balance is already reduced by bet.amount, so a return of 0 from winnings is correct for a loss
-    // But the prompt wants to show how much was lost.
-    // The winnings calculation should return the NET amount.
-    // Bet $10, win $350. Net is $350. Balance becomes initial + $350.
-    // Bet $10, win $10. Net is $10. Balance becomes initial + $10.
-    // Bet $10, lose. Net is -$10. Balance becomes initial - $10.
-    // I will adjust the logic in the main component.
-    // Here, I will return the pure profit.
-    return won ? bet.amount * payoutMultiplier : -bet.amount;
   }
+  
+  return -bet.amount;
 };
 
 export const ROULETTE_NUMBERS_ORDER = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];

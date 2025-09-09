@@ -10,6 +10,7 @@ import { CasinoChipIcon } from '@/components/icons';
 import { User, Wallet, Save, LogOut, PartyPopper, Frown } from 'lucide-react';
 import RouletteWheel from './roulette-wheel';
 import BettingControls from './betting-controls';
+import GameHistory from './game-history';
 
 interface GameInterfaceProps {
   playerName: string;
@@ -25,6 +26,7 @@ export default function GameInterface({ playerName, balance, onSave, onEnd, upda
   const [lastBet, setLastBet] = useState<Bet | null>(null);
   const [winnings, setWinnings] = useState(0);
   const [isResultModalOpen, setIsResultModalOpen] = useState(false);
+  const [history, setHistory] = useState<RouletteNumber[]>([]);
 
   const handleSpin = (bet: Bet) => {
     if (bet.amount > balance) {
@@ -43,6 +45,7 @@ export default function GameInterface({ playerName, balance, onSave, onEnd, upda
     
     setTimeout(() => {
       setWinningNumber(numberDetails);
+      setHistory(prevHistory => [numberDetails, ...prevHistory].slice(0, 20));
       const resultWinnings = calculateWinnings(bet, numberDetails);
       setWinnings(resultWinnings);
       
@@ -88,14 +91,17 @@ export default function GameInterface({ playerName, balance, onSave, onEnd, upda
       </header>
 
       <main className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle className="font-headline text-2xl">Roulette Table</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <RouletteWheel isSpinning={isSpinning} winningNumber={winningNumber} />
-          </CardContent>
-        </Card>
+        <div className="lg:col-span-2 flex flex-col gap-8">
+          <Card>
+            <CardHeader>
+              <CardTitle className="font-headline text-2xl">Roulette Table</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <RouletteWheel isSpinning={isSpinning} winningNumber={winningNumber} />
+            </CardContent>
+          </Card>
+          <GameHistory history={history} />
+        </div>
         
         <BettingControls balance={balance} onSpin={handleSpin} isSpinning={isSpinning} />
       </main>
@@ -103,7 +109,7 @@ export default function GameInterface({ playerName, balance, onSave, onEnd, upda
       <Dialog open={isResultModalOpen} onOpenChange={setIsResultModalOpen}>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
-            {winnings >= 0 ? (
+            {winnings > 0 ? (
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-green-100">
                     <PartyPopper className="h-6 w-6 text-green-600" />
                 </div>
@@ -113,7 +119,7 @@ export default function GameInterface({ playerName, balance, onSave, onEnd, upda
                 </div>
             )}
             <DialogTitle className="text-center font-headline text-2xl mt-4">
-              {winnings >= 0 ? 'Congratulations, You Won!' : 'Better Luck Next Time'}
+              {winnings > 0 ? 'Congratulations, You Won!' : 'Better Luck Next Time'}
             </DialogTitle>
             <DialogDescription className="text-center text-base">
               The ball landed on <strong className={getResultColorClass()}>{winningNumber?.number} {winningNumber?.color}</strong>.
@@ -121,7 +127,7 @@ export default function GameInterface({ playerName, balance, onSave, onEnd, upda
           </DialogHeader>
           <div className="grid gap-4 py-4 text-center">
             <p>Your bet was ${lastBet?.amount.toLocaleString()} on <span className="font-semibold capitalize">{lastBet?.type === 'number' ? `number ${lastBet.value}` : `${lastBet?.value}`}</span>.</p>
-            {winnings >= 0 ? (
+            {winnings > 0 ? (
               <p className="text-lg font-bold text-green-400">You won ${winnings.toLocaleString()}!</p>
             ) : (
               <p className="text-lg font-bold text-red-400">You lost ${lastBet?.amount.toLocaleString()}.</p>
