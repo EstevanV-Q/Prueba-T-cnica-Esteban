@@ -53,7 +53,6 @@ export default function RouletteBoard({ onNumberSelect, selectedNumber }: Roulet
                                     className={cn(
                                         "h-12 flex items-center justify-center text-sm font-semibold cursor-pointer transition-colors",
                                         getNumberColorClass(properties.color),
-                                        num >= 25 && num <= 36 ? 'rounded-r-md' : '',
                                         selectedNumber === num && 'ring-4 ring-offset-2 ring-offset-card ring-accent z-10'
                                     )}
                                 >

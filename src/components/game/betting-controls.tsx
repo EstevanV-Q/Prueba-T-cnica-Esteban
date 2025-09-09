@@ -26,12 +26,10 @@ const betSchema = z.object({
     parity: z.enum(['even', 'odd']).optional(),
     number: z.coerce.number().min(0, "Number must be between 0 and 36.").max(36, "Number must be between 0 and 36.").optional(),
 }).refine(data => {
-    switch (data.type) {
-        case 'color': return !!data.color;
-        case 'parity': return !!data.parity;
-        case 'number': return data.number !== undefined;
-        default: return false;
-    }
+    if (data.type === 'color') return !!data.color;
+    if (data.type === 'parity') return !!data.parity;
+    if (data.type === 'number') return data.number !== undefined && data.number !== null;
+    return false;
 }, {
     message: 'Please select a value for your bet type.',
     path: ['type'], 
@@ -41,7 +39,7 @@ const betSchema = z.object({
 export default function BettingControls({ balance, onSpin, isSpinning }: BettingControlsProps) {
     const form = useForm<z.infer<typeof betSchema>>({
         resolver: zodResolver(betSchema),
-        defaultValues: { amount: 10, type: 'color', color: 'red', parity: 'even' },
+        defaultValues: { amount: 10, type: 'color', color: 'red' },
     });
 
     const betType = form.watch('type');
@@ -94,7 +92,13 @@ export default function BettingControls({ balance, onSpin, isSpinning }: Betting
                             render={({ field }) => (
                                 <FormItem>
                                     <FormLabel>Bet Type</FormLabel>
-                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                    <Select onValueChange={(value) => {
+                                        field.onChange(value);
+                                        form.setValue('number', undefined);
+                                        form.setValue('color', value === 'color' ? 'red' : undefined);
+                                        form.setValue('parity', value === 'parity' ? 'even' : undefined);
+                                        form.clearErrors('type');
+                                    }} defaultValue={field.value}>
                                         <FormControl>
                                             <SelectTrigger>
                                                 <SelectValue placeholder="Select a bet type" />
@@ -189,6 +193,7 @@ export default function BettingControls({ balance, onSpin, isSpinning }: Betting
                                             selectedNumber={field.value}
                                             onNumberSelect={(number) => {
                                                 field.onChange(number);
+                                                form.clearErrors('type');
                                             }}
                                         />
                                         <FormMessage />
