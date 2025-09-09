@@ -65,9 +65,9 @@ const resources = {
         "winTitle": "Congratulations!",
         "lossTitle": "Better Luck Next Time",
         "ballLandedOn": "The ball landed on",
-        "yourBetWas": "Your bet was ${amount} on",
-        "youWon": "You won ${amount}!",
-        "youLost": "You lost ${amount}.",
+        "yourBetWas": "Your bet was {{amount}} on",
+        "youWon": "You won {{amount}}!",
+        "youLost": "You lost {{amount}}.",
         "continuePlaying": "Continue Playing",
         "betTypes": {
           "red": "Red",
@@ -80,7 +80,7 @@ const resources = {
       "toast": {
         "gameResumed": {
           "title": "Game Resumed",
-          "description": "Welcome back, ${name}! Your balance is $${balance}."
+          "description": "Welcome back, {{name}}! Your balance is ${{balance}}."
         },
         "invalidName": {
           "title": "Invalid Name",
@@ -92,16 +92,16 @@ const resources = {
         },
         "gameLoaded": {
           "title": "Game Loaded",
-          "description": "Welcome back, ${name}! Your game has been loaded with a balance of $${balance}."
+          "description": "Welcome back, {{name}}! Your game has been loaded with a balance of ${{balance}}."
         },
         "loadFailed": {
           "title": "Load Failed",
-          "corrupted": "Could not load data for ${name}. The save file may be corrupted.",
-          "noSave": "No save data found for a player named ${name}."
+          "corrupted": "Could not load data for {{name}}. The save file may be corrupted.",
+          "noSave": "No save data found for a player named {{name}}."
         },
         "gameSaved": {
           "title": "Game Saved",
-          "description": "Your progress for ${name} has been saved."
+          "description": "Your progress for {{name}} has been saved."
         },
         "newGame": {
           "title": "New Game Started",
@@ -184,9 +184,9 @@ const resources = {
         "winTitle": "¡Felicidades!",
         "lossTitle": "Mejor Suerte la Próxima Vez",
         "ballLandedOn": "La bola cayó en",
-        "yourBetWas": "Tu apuesta fue de ${amount} a",
-        "youWon": "¡Ganaste ${amount}!",
-        "youLost": "Perdiste ${amount}.",
+        "yourBetWas": "Tu apuesta fue de {{amount}} a",
+        "youWon": "¡Ganaste {{amount}}!",
+        "youLost": "Perdiste {{amount}}.",
         "continuePlaying": "Seguir Jugando",
         "betTypes": {
           "red": "Rojo",
@@ -199,7 +199,7 @@ const resources = {
       "toast": {
         "gameResumed": {
           "title": "Juego Reanudado",
-          "description": "¡Bienvenido de nuevo, ${name}! Tu saldo es de ${balance}."
+          "description": "¡Bienvenido de nuevo, {{name}}! Tu saldo es de ${{balance}}."
         },
         "invalidName": {
           "title": "Nombre Inválido",
@@ -211,16 +211,16 @@ const resources = {
         },
         "gameLoaded": {
           "title": "Juego Cargado",
-          "description": "¡Bienvenido de nuevo, ${name}! Tu juego ha sido cargado con un saldo de ${balance}."
+          "description": "¡Bienvenido de nuevo, {{name}}! Tu juego ha sido cargado con un saldo de ${{balance}}."
         },
         "loadFailed": {
           "title": "Error al Cargar",
-          "corrupted": "No se pudieron cargar los datos de ${name}. El archivo de guardado podría estar corrupto.",
-          "noSave": "No se encontraron datos guardados para un jugador llamado ${name}."
+          "corrupted": "No se pudieron cargar los datos de {{name}}. El archivo de guardado podría estar corrupto.",
+          "noSave": "No se encontraron datos guardados para un jugador llamado {{name}}."
         },
         "gameSaved": {
           "title": "Juego Guardado",
-          "description": "Tu progreso para ${name} ha sido guardado."
+          "description": "Tu progreso para {{name}} ha sido guardado."
         },
         "newGame": {
           "title": "Nuevo Juego Iniciado",
