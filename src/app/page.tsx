@@ -5,26 +5,8 @@ import PlayerSetup from '@/components/game/player-setup';
 import GameInterface from '@/components/game/game-interface';
 import { useToast } from '@/hooks/use-toast';
 import { I18nextProvider } from 'react-i18next';
-import i18n from 'i18next';
-import { initReactI18next } from 'react-i18next';
-import enTranslation from '@/locales/en/translation.json';
-import esTranslation from '@/locales/es/translation.json';
+import i18n from '@/lib/i18n';
 import { useTranslation } from 'react-i18next';
-
-// Initialize i18n here
-i18n
-  .use(initReactI18next)
-  .init({
-    resources: {
-      en: { translation: enTranslation },
-      es: { translation: esTranslation },
-    },
-    lng: 'en', // default language
-    fallbackLng: 'en',
-    interpolation: {
-      escapeValue: false,
-    },
-  });
 
 function App() {
   const [gameState, setGameState] = useState({
