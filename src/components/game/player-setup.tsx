@@ -10,6 +10,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CasinoChipIcon } from '@/components/icons';
 import { DollarSign, User, FilePlus, FolderOpen } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface PlayerSetupProps {
   onStart: (name: string, initialBalance: number) => void;
@@ -26,6 +27,8 @@ const loadGameSchema = z.object({
 });
 
 export default function PlayerSetup({ onStart, onLoad }: PlayerSetupProps) {
+  const { t } = useTranslation();
+  
   const newGameForm = useForm<z.infer<typeof newGameSchema>>({
     resolver: zodResolver(newGameSchema),
     defaultValues: { name: '', balance: 1000 },
@@ -47,21 +50,21 @@ export default function PlayerSetup({ onStart, onLoad }: PlayerSetupProps) {
   return (
     <div className="flex flex-col items-center gap-4 text-center">
         <CasinoChipIcon className="h-16 w-16 text-primary" />
-        <h1 className="font-headline text-5xl md:text-6xl font-bold text-accent">Vegas Edge</h1>
-        <p className="text-muted-foreground max-w-md">Enter the high-stakes world of roulette. Start a new game with an initial balance or load your previously saved session.</p>
+        <h1 className="font-headline text-5xl md:text-6xl font-bold text-accent">{t('playerSetup.title')}</h1>
+        <p className="text-muted-foreground max-w-md">{t('playerSetup.description')}</p>
         
         <Card className="w-full max-w-sm mt-6">
             <Tabs defaultValue="new-game" className="w-full">
                 <TabsList className="grid w-full grid-cols-2">
-                    <TabsTrigger value="new-game"><FilePlus className="mr-2 h-4 w-4"/>New Game</TabsTrigger>
-                    <TabsTrigger value="load-game"><FolderOpen className="mr-2 h-4 w-4"/>Load Game</TabsTrigger>
+                    <TabsTrigger value="new-game"><FilePlus className="mr-2 h-4 w-4"/>{t('playerSetup.newGame')}</TabsTrigger>
+                    <TabsTrigger value="load-game"><FolderOpen className="mr-2 h-4 w-4"/>{t('playerSetup.loadGame')}</TabsTrigger>
                 </TabsList>
                 <TabsContent value="new-game">
                     <Form {...newGameForm}>
                         <form onSubmit={newGameForm.handleSubmit(handleNewGameSubmit)}>
                             <CardHeader>
-                                <CardTitle>Start Fresh</CardTitle>
-                                <CardDescription>Enter your name and starting balance.</CardDescription>
+                                <CardTitle>{t('playerSetup.startFresh.title')}</CardTitle>
+                                <CardDescription>{t('playerSetup.startFresh.description')}</CardDescription>
                             </CardHeader>
                             <CardContent className="space-y-4">
                                 <FormField
@@ -69,11 +72,11 @@ export default function PlayerSetup({ onStart, onLoad }: PlayerSetupProps) {
                                     name="name"
                                     render={({ field }) => (
                                         <FormItem>
-                                            <FormLabel>Player Name</FormLabel>
+                                            <FormLabel>{t('playerSetup.playerName')}</FormLabel>
                                             <FormControl>
                                                 <div className="relative">
                                                     <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                                    <Input placeholder="e.g. John Doe" {...field} className="pl-10" />
+                                                    <Input placeholder={t('playerSetup.namePlaceholder')} {...field} className="pl-10" />
                                                 </div>
                                             </FormControl>
                                             <FormMessage />
@@ -85,7 +88,7 @@ export default function PlayerSetup({ onStart, onLoad }: PlayerSetupProps) {
                                     name="balance"
                                     render={({ field }) => (
                                         <FormItem>
-                                            <FormLabel>Initial Balance</FormLabel>
+                                            <FormLabel>{t('playerSetup.initialBalance')}</FormLabel>
                                             <FormControl>
                                                 <div className="relative">
                                                     <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -98,7 +101,7 @@ export default function PlayerSetup({ onStart, onLoad }: PlayerSetupProps) {
                                 />
                             </CardContent>
                             <CardFooter>
-                                <Button type="submit" className="w-full bg-primary hover:bg-primary/90">Start Playing</Button>
+                                <Button type="submit" className="w-full bg-primary hover:bg-primary/90">{t('playerSetup.startPlaying')}</Button>
                             </CardFooter>
                         </form>
                     </Form>
@@ -107,8 +110,8 @@ export default function PlayerSetup({ onStart, onLoad }: PlayerSetupProps) {
                      <Form {...loadGameForm}>
                         <form onSubmit={loadGameForm.handleSubmit(handleLoadGameSubmit)}>
                             <CardHeader>
-                                <CardTitle>Load Session</CardTitle>
-                                <CardDescription>Enter your name to load a saved game.</CardDescription>
+                                <CardTitle>{t('playerSetup.loadSession.title')}</CardTitle>
+                                <CardDescription>{t('playerSetup.loadSession.description')}</CardDescription>
                             </CardHeader>
                             <CardContent className="space-y-4">
                                <FormField
@@ -116,11 +119,11 @@ export default function PlayerSetup({ onStart, onLoad }: PlayerSetupProps) {
                                     name="name"
                                     render={({ field }) => (
                                         <FormItem>
-                                            <FormLabel>Player Name</FormLabel>
+                                            <FormLabel>{t('playerSetup.playerName')}</FormLabel>
                                             <FormControl>
                                                 <div className="relative">
                                                      <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                                    <Input placeholder="e.g. John Doe" {...field} className="pl-10"/>
+                                                    <Input placeholder={t('playerSetup.namePlaceholder')} {...field} className="pl-10"/>
                                                 </div>
                                             </FormControl>
                                             <FormMessage />
@@ -129,7 +132,7 @@ export default function PlayerSetup({ onStart, onLoad }: PlayerSetupProps) {
                                 />
                             </CardContent>
                             <CardFooter>
-                                <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">Load Game</Button>
+                                <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">{t('playerSetup.loadGame')}</Button>
                             </CardFooter>
                         </form>
                     </Form>

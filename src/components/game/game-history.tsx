@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import { History } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface GameHistoryProps {
     history: RouletteNumber[];
@@ -22,17 +23,18 @@ const getNumberColorClass = (color: 'red' | 'black' | 'green', element: 'bg' | '
 };
 
 export default function GameHistory({ history }: GameHistoryProps) {
+    const { t } = useTranslation();
     return (
         <Card>
             <CardHeader>
                 <CardTitle className="flex items-center gap-2 font-headline text-2xl">
                     <History className="h-6 w-6" />
-                    Spin History
+                    {t('gameHistory.spinHistory')}
                 </CardTitle>
             </CardHeader>
             <CardContent>
                 {history.length === 0 ? (
-                    <p className="text-muted-foreground text-center py-4">No spins yet. Place a bet to start!</p>
+                    <p className="text-muted-foreground text-center py-4">{t('gameHistory.noSpins')}</p>
                 ) : (
                     <ScrollArea className="w-full whitespace-nowrap">
                         <div className="flex w-max space-x-4 pb-4">
@@ -49,7 +51,7 @@ export default function GameHistory({ history }: GameHistoryProps) {
                                     >
                                         {item.number}
                                     </div>
-                                    <span className="text-xs text-muted-foreground">{index === 0 ? 'Last' : `${index + 1}`}</span>
+                                    <span className="text-xs text-muted-foreground">{index === 0 ? t('gameHistory.last') : `${index + 1}`}</span>
                                 </div>
                             ))}
                         </div>

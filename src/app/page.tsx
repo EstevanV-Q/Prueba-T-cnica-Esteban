@@ -4,14 +4,36 @@ import { useState, useEffect } from 'react';
 import PlayerSetup from '@/components/game/player-setup';
 import GameInterface from '@/components/game/game-interface';
 import { useToast } from '@/hooks/use-toast';
+import { I18nextProvider } from 'react-i18next';
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+import enTranslation from '@/locales/en/translation.json';
+import esTranslation from '@/locales/es/translation.json';
+import { useTranslation } from 'react-i18next';
 
-export default function Home() {
+// Initialize i18n here
+i18n
+  .use(initReactI18next)
+  .init({
+    resources: {
+      en: { translation: enTranslation },
+      es: { translation: esTranslation },
+    },
+    lng: 'en', // default language
+    fallbackLng: 'en',
+    interpolation: {
+      escapeValue: false,
+    },
+  });
+
+function App() {
   const [gameState, setGameState] = useState({
     playerName: '',
     balance: 0,
     gameStarted: false,
   });
   const { toast } = useToast();
+  const { t } = useTranslation();
 
   useEffect(() => {
     // Check for a player in localStorage on initial load to potentially resume
@@ -27,8 +49,8 @@ export default function Home() {
             gameStarted: true,
           });
           toast({
-            title: "Game Resumed",
-            description: `Welcome back, ${savedPlayer}! Your balance is $${balance.toLocaleString()}.`,
+            title: t('toast.gameResumed.title'),
+            description: t('toast.gameResumed.description', { name: savedPlayer, balance: balance.toLocaleString() }),
           });
         } catch (error) {
           console.error("Failed to parse saved game data:", error);
@@ -37,22 +59,22 @@ export default function Home() {
         }
       }
     }
-  }, [toast]);
+  }, [toast, t]);
 
   const handleStartGame = (name: string, initialBalance: number) => {
     if (!name.trim()) {
       toast({
         variant: 'destructive',
-        title: 'Invalid Name',
-        description: 'Player name cannot be empty.',
+        title: t('toast.invalidName.title'),
+        description: t('toast.invalidName.description'),
       });
       return;
     }
     if (initialBalance <= 0) {
        toast({
         variant: 'destructive',
-        title: 'Invalid Balance',
-        description: 'Initial balance must be greater than zero.',
+        title: t('toast.invalidBalance.title'),
+        description: t('toast.invalidBalance.description'),
       });
       return;
     }
@@ -77,22 +99,22 @@ export default function Home() {
         });
         localStorage.setItem('vegas-edge-current-player', name);
         toast({
-          title: "Game Loaded",
-          description: `Welcome back, ${name}! Your balance is $${balance.toLocaleString()}.`,
+          title: t('toast.gameLoaded.title'),
+          description: t('toast.gameLoaded.description', { name, balance: balance.toLocaleString() }),
         });
       } catch (error) {
         console.error("Failed to parse saved game data on load:", error);
         toast({
           variant: 'destructive',
-          title: 'Load Failed',
-          description: `Could not load data for "${name}". It may be corrupted.`,
+          title: t('toast.loadFailed.title'),
+          description: t('toast.loadFailed.corrupted', { name }),
         });
       }
     } else {
       toast({
         variant: 'destructive',
-        title: 'Load Failed',
-        description: `No saved game found for player "${name}".`,
+        title: t('toast.loadFailed.title'),
+        description: t('toast.loadFailed.noSave', { name }),
       });
     }
   };
@@ -101,8 +123,8 @@ export default function Home() {
     if (gameState.playerName) {
       localStorage.setItem(`vegas-edge-game-${gameState.playerName}`, JSON.stringify({ balance: gameState.balance }));
       toast({
-        title: "Game Saved!",
-        description: `Your progress for ${gameState.playerName} has been saved.`,
+        title: t('toast.gameSaved.title'),
+        description: t('toast.gameSaved.description', { name: gameState.playerName }),
       });
     }
   };
@@ -115,8 +137,8 @@ export default function Home() {
       gameStarted: false,
     });
     toast({
-      title: "New Game",
-      description: "Starting a new session. Enter player details to begin."
+      title: t('toast.newGame.title'),
+      description: t('toast.newGame.description'),
     });
   };
 
@@ -143,5 +165,14 @@ export default function Home() {
         />
       )}
     </main>
+  );
+}
+
+
+export default function Home() {
+  return (
+    <I18nextProvider i18n={i18n}>
+      <App />
+    </I18nextProvider>
   );
 }

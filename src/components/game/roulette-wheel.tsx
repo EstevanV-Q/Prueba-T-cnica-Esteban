@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import type { RouletteNumber } from '@/lib/roulette';
 import { ROULETTE_NUMBERS_ORDER, getNumberProperties } from '@/lib/roulette';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 interface RouletteWheelProps {
   isSpinning: boolean;
@@ -23,6 +24,7 @@ const getNumberColorClass = (color: 'red' | 'black' | 'green') => {
 
 export default function RouletteWheel({ isSpinning, winningNumber }: RouletteWheelProps) {
   const [displayNumber, setDisplayNumber] = useState<RouletteNumber>(getNumberProperties(0));
+  const { t } = useTranslation();
   
   useEffect(() => {
     let spinInterval: NodeJS.Timeout | null = null;
@@ -64,11 +66,11 @@ export default function RouletteWheel({ isSpinning, winningNumber }: RouletteWhe
 
       <div className="mt-8 z-20 text-center">
         <p className="text-muted-foreground">
-          {isSpinning ? 'Spinning...' : 'Place your bet and spin the wheel!'}
+          {isSpinning ? t('rouletteWheel.spinning') : t('rouletteWheel.placeBet')}
         </p>
         {!isSpinning && winningNumber && (
             <p className="text-lg font-semibold">
-                Last result: <span className={cn('capitalize px-2 py-1 rounded-md text-sm', getNumberColorClass(winningNumber.color))}>{winningNumber.number} {winningNumber.color}</span>
+                {t('rouletteWheel.lastResult')}: <span className={cn('capitalize px-2 py-1 rounded-md text-sm', getNumberColorClass(winningNumber.color))}>{winningNumber.number} {t(`colors.${winningNumber.color}`)}</span>
             </p>
         )}
       </div>

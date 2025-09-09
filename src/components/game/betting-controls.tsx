@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import RouletteBoard from './roulette-board';
+import { useTranslation } from 'react-i18next';
 
 interface BettingControlsProps {
     balance: number;
@@ -37,6 +38,7 @@ const betSchema = z.object({
 
 
 export default function BettingControls({ balance, onSpin, isSpinning }: BettingControlsProps) {
+    const { t } = useTranslation();
     const form = useForm<z.infer<typeof betSchema>>({
         resolver: zodResolver(betSchema),
         defaultValues: { amount: 10, type: 'color', color: 'red' },
@@ -47,7 +49,7 @@ export default function BettingControls({ balance, onSpin, isSpinning }: Betting
 
     const onSubmit = (values: z.infer<typeof betSchema>) => {
         if (values.amount > balance) {
-            form.setError("amount", { type: "manual", message: "Bet can't exceed your balance." });
+            form.setError("amount", { type: "manual", message: t('bettingControls.betExceedsBalance') });
             return;
         }
 
@@ -68,8 +70,8 @@ export default function BettingControls({ balance, onSpin, isSpinning }: Betting
     return (
         <Card>
             <CardHeader>
-                <CardTitle className="font-headline text-2xl">Place Your Bet</CardTitle>
-                <CardDescription>Select a bet type and amount.</CardDescription>
+                <CardTitle className="font-headline text-2xl">{t('bettingControls.title')}</CardTitle>
+                <CardDescription>{t('bettingControls.description')}</CardDescription>
             </CardHeader>
             <CardContent>
                 <Form {...form}>
@@ -79,9 +81,9 @@ export default function BettingControls({ balance, onSpin, isSpinning }: Betting
                             name="amount"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Bet Amount</FormLabel>
+                                    <FormLabel>{t('bettingControls.betAmount')}</FormLabel>
                                     <FormControl>
-                                        <Input type="number" placeholder="Enter amount" {...field} />
+                                        <Input type="number" placeholder={t('bettingControls.enterAmount')} {...field} />
                                     </FormControl>
                                      <div className="flex gap-2 pt-2">
                                         {quickBets.map(val => (
@@ -109,7 +111,7 @@ export default function BettingControls({ balance, onSpin, isSpinning }: Betting
                             name="type"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Bet Type</FormLabel>
+                                    <FormLabel>{t('bettingControls.betType')}</FormLabel>
                                     <Select onValueChange={(value) => {
                                         field.onChange(value);
                                         form.setValue('number', undefined);
@@ -119,13 +121,13 @@ export default function BettingControls({ balance, onSpin, isSpinning }: Betting
                                     }} defaultValue={field.value}>
                                         <FormControl>
                                             <SelectTrigger>
-                                                <SelectValue placeholder="Select a bet type" />
+                                                <SelectValue placeholder={t('bettingControls.selectBetType')} />
                                             </SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
-                                            <SelectItem value="color">Color (Red/Black)</SelectItem>
-                                            <SelectItem value="parity">Parity (Even/Odd)</SelectItem>
-                                            <SelectItem value="number">Specific Number (0-36)</SelectItem>
+                                            <SelectItem value="color">{t('bettingControls.betOptions.color')}</SelectItem>
+                                            <SelectItem value="parity">{t('bettingControls.betOptions.parity')}</SelectItem>
+                                            <SelectItem value="number">{t('bettingControls.betOptions.number')}</SelectItem>
                                         </SelectContent>
                                     </Select>
                                     <FormMessage />
@@ -139,7 +141,7 @@ export default function BettingControls({ balance, onSpin, isSpinning }: Betting
                                 name="color"
                                 render={({ field }) => (
                                     <FormItem className="space-y-3">
-                                        <FormLabel>Choose a color</FormLabel>
+                                        <FormLabel>{t('bettingControls.chooseColor')}</FormLabel>
                                         <FormControl>
                                             <RadioGroup
                                             onValueChange={field.onChange}
@@ -151,7 +153,7 @@ export default function BettingControls({ balance, onSpin, isSpinning }: Betting
                                                         <RadioGroupItem value="red" id="color-red" />
                                                     </FormControl>
                                                     <Label htmlFor="color-red" className="flex items-center gap-2 font-normal">
-                                                        <div className="w-4 h-4 rounded-full bg-red-600 border border-white/20"></div> Red
+                                                        <div className="w-4 h-4 rounded-full bg-red-600 border border-white/20"></div> {t('colors.red')}
                                                     </Label>
                                                 </FormItem>
                                                 <FormItem className="flex items-center space-x-2 space-y-0">
@@ -159,7 +161,7 @@ export default function BettingControls({ balance, onSpin, isSpinning }: Betting
                                                         <RadioGroupItem value="black" id="color-black" />
                                                     </FormControl>
                                                     <Label htmlFor="color-black" className="flex items-center gap-2 font-normal">
-                                                        <div className="w-4 h-4 rounded-full bg-gray-800 border border-white/20"></div> Black
+                                                        <div className="w-4 h-4 rounded-full bg-gray-800 border border-white/20"></div> {t('colors.black')}
                                                     </Label>
                                                 </FormItem>
                                             </RadioGroup>
@@ -175,7 +177,7 @@ export default function BettingControls({ balance, onSpin, isSpinning }: Betting
                                 name="parity"
                                 render={({ field }) => (
                                     <FormItem className="space-y-3">
-                                        <FormLabel>Choose parity</FormLabel>
+                                        <FormLabel>{t('bettingControls.chooseParity')}</FormLabel>
                                         <FormControl>
                                             <RadioGroup
                                                 onValueChange={field.onChange}
@@ -184,11 +186,11 @@ export default function BettingControls({ balance, onSpin, isSpinning }: Betting
                                             >
                                                 <FormItem className="flex items-center space-x-2 space-y-0">
                                                     <FormControl><RadioGroupItem value="even" id="parity-even" /></FormControl>
-                                                    <Label htmlFor="parity-even" className="font-normal">Even</Label>
+                                                    <Label htmlFor="parity-even" className="font-normal">{t('parity.even')}</Label>
                                                 </FormItem>
                                                 <FormItem className="flex items-center space-x-2 space-y-0">
                                                     <FormControl><RadioGroupItem value="odd" id="parity-odd" /></FormControl>
-                                                    <Label htmlFor="parity-odd" className="font-normal">Odd</Label>
+                                                    <Label htmlFor="parity-odd" className="font-normal">{t('parity.odd')}</Label>
                                                 </FormItem>
                                             </RadioGroup>
                                         </FormControl>
@@ -203,7 +205,7 @@ export default function BettingControls({ balance, onSpin, isSpinning }: Betting
                                 name="number"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Choose a number</FormLabel>
+                                        <FormLabel>{t('bettingControls.chooseNumber')}</FormLabel>
                                         <FormControl>
                                             <Input type="hidden" {...field} />
                                         </FormControl>
@@ -222,7 +224,7 @@ export default function BettingControls({ balance, onSpin, isSpinning }: Betting
 
 
                         <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" disabled={isSpinning}>
-                            {isSpinning ? 'Spinning...' : 'Place Bet & Spin'}
+                            {isSpinning ? t('bettingControls.spinning') : t('bettingControls.placeBetAndSpin')}
                         </Button>
                     </form>
                 </Form>

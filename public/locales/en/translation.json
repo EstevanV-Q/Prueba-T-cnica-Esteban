@@ -1,0 +1,117 @@
+{
+    "playerSetup": {
+        "title": "Vegas Edge",
+        "description": "Enter the high-stakes world of roulette. Start a new game with an initial balance or load your previously saved session.",
+        "newGame": "New Game",
+        "loadGame": "Load Game",
+        "startFresh": {
+            "title": "Start Fresh",
+            "description": "Enter your name and starting balance."
+        },
+        "playerName": "Player Name",
+        "namePlaceholder": "e.g. John Doe",
+        "initialBalance": "Initial Balance",
+        "startPlaying": "Start Playing",
+        "loadSession": {
+            "title": "Load Session",
+            "description": "Enter your name to load a saved game."
+        }
+    },
+    "gameInterface": {
+        "rouletteTable": "Roulette Table",
+        "board": "Board",
+        "save": "Save",
+        "endGame": "End Game",
+        "betExceedsBalance": "You cannot bet more than your current balance."
+    },
+    "bettingControls": {
+        "title": "Place Your Bet",
+        "description": "Select a bet type and amount.",
+        "betAmount": "Bet Amount",
+        "enterAmount": "Enter amount",
+        "betType": "Bet Type",
+        "selectBetType": "Select a bet type",
+        "betOptions": {
+            "color": "Color (Red/Black)",
+            "parity": "Parity (Even/Odd)",
+            "number": "Specific Number (0-36)"
+        },
+        "chooseColor": "Choose a color",
+        "chooseParity": "Choose parity",
+        "chooseNumber": "Choose a number",
+        "spinning": "Spinning...",
+        "placeBetAndSpin": "Place Bet & Spin",
+        "betExceedsBalance": "Bet can't exceed your balance."
+    },
+    "gameHistory": {
+        "spinHistory": "Spin History",
+        "noSpins": "No spins yet. Place a bet to start!",
+        "last": "Last"
+    },
+    "rouletteWheel": {
+        "spinning": "Spinning...",
+        "placeBet": "Place your bet and spin the wheel!",
+        "lastResult": "Last result"
+    },
+    "results": {
+        "winTitle": "Congratulations, You Won!",
+        "lossTitle": "Better Luck Next Time",
+        "ballLandedOn": "The ball landed on",
+        "yourBetWas": "Your bet was ${{amount}} on",
+        "betTypes": {
+            "number": "number",
+            "red": "Red",
+            "black": "Black",
+            "even": "Even",
+            "odd": "Odd"
+        },
+        "youWon": "You won ${{amount}}!",
+        "youLost": "You lost ${{amount}}.",
+        "continuePlaying": "Continue Playing"
+    },
+    "colors": {
+        "red": "Red",
+        "black": "Black",
+        "green": "Green"
+    },
+    "parity": {
+        "even": "Even",
+        "odd": "Odd"
+    },
+    "language": {
+        "label": "Language",
+        "english": "English",
+        "spanish": "Spanish"
+    },
+    "toast": {
+        "gameResumed": {
+            "title": "Game Resumed",
+            "description": "Welcome back, {{name}}! Your balance is ${{balance}}."
+        },
+        "invalidName": {
+            "title": "Invalid Name",
+            "description": "Player name cannot be empty."
+        },
+        "invalidBalance": {
+            "title": "Invalid Balance",
+            "description": "Initial balance must be greater than zero."
+        },
+        "gameLoaded": {
+            "title": "Game Loaded",
+            "description": "Welcome back, {{name}}! Your balance is ${{balance}}."
+        },
+        "loadFailed": {
+            "title": "Load Failed",
+            "corrupted": "Could not load data for \"{{name}}\". It may be corrupted.",
+            "noSave": "No saved game found for player \"{{name}}\"."
+        },
+        "gameSaved": {
+            "title": "Game Saved!",
+            "description": "Your progress for {{name}} has been saved."
+        },
+        "newGame": {
+            "title": "New Game",
+            "description": "Starting a new session. Enter player details to begin."
+        }
+    }
+}

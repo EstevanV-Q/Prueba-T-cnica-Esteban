@@ -1,0 +1,117 @@
+{
+    "playerSetup": {
+        "title": "Vegas Edge",
+        "description": "Entra en el mundo de altas apuestas de la ruleta. Comienza un nuevo juego con un saldo inicial o carga tu sesión guardada anteriormente.",
+        "newGame": "Juego Nuevo",
+        "loadGame": "Cargar Juego",
+        "startFresh": {
+            "title": "Comenzar de Cero",
+            "description": "Introduce tu nombre y saldo inicial."
+        },
+        "playerName": "Nombre del Jugador",
+        "namePlaceholder": "p.ej. Juan Pérez",
+        "initialBalance": "Saldo Inicial",
+        "startPlaying": "Empezar a Jugar",
+        "loadSession": {
+            "title": "Cargar Sesión",
+            "description": "Introduce tu nombre para cargar una partida guardada."
+        }
+    },
+    "gameInterface": {
+        "rouletteTable": "Mesa de Ruleta",
+        "board": "Tablero",
+        "save": "Guardar",
+        "endGame": "Terminar Juego",
+        "betExceedsBalance": "No puedes apostar más de tu saldo actual."
+    },
+    "bettingControls": {
+        "title": "Haz tu Apuesta",
+        "description": "Selecciona un tipo de apuesta y cantidad.",
+        "betAmount": "Monto de la Apuesta",
+        "enterAmount": "Introduce el monto",
+        "betType": "Tipo de Apuesta",
+        "selectBetType": "Selecciona un tipo de apuesta",
+        "betOptions": {
+            "color": "Color (Rojo/Negro)",
+            "parity": "Paridad (Par/Impar)",
+            "number": "Número Específico (0-36)"
+        },
+        "chooseColor": "Elige un color",
+        "chooseParity": "Elige paridad",
+        "chooseNumber": "Elige un número",
+        "spinning": "Girando...",
+        "placeBetAndSpin": "Apostar y Girar",
+        "betExceedsBalance": "La apuesta no puede exceder tu saldo."
+    },
+    "gameHistory": {
+        "spinHistory": "Historial de Giros",
+        "noSpins": "Aún no hay giros. ¡Haz una apuesta para empezar!",
+        "last": "Últ."
+    },
+    "rouletteWheel": {
+        "spinning": "Girando...",
+        "placeBet": "¡Haz tu apuesta y gira la ruleta!",
+        "lastResult": "Último resultado"
+    },
+    "results": {
+        "winTitle": "¡Felicidades, has ganado!",
+        "lossTitle": "Mejor suerte la próxima vez",
+        "ballLandedOn": "La bola cayó en el",
+        "yourBetWas": "Apostaste ${{amount}} a",
+        "betTypes": {
+            "number": "número",
+            "red": "Rojo",
+            "black": "Negro",
+            "even": "Par",
+            "odd": "Impar"
+        },
+        "youWon": "¡Ganaste ${{amount}}!",
+        "youLost": "Perdiste ${{amount}}.",
+        "continuePlaying": "Seguir Jugando"
+    },
+    "colors": {
+        "red": "Rojo",
+        "black": "Negro",
+        "green": "Verde"
+    },
+    "parity": {
+        "even": "Par",
+        "odd": "Impar"
+    },
+    "language": {
+        "label": "Idioma",
+        "english": "Inglés",
+        "spanish": "Español"
+    },
+    "toast": {
+        "gameResumed": {
+            "title": "Juego Reanudado",
+            "description": "¡Bienvenido de nuevo, {{name}}! Tu saldo es de ${{balance}}."
+        },
+        "invalidName": {
+            "title": "Nombre no válido",
+            "description": "El nombre del jugador no puede estar vacío."
+        },
+        "invalidBalance": {
+            "title": "Saldo no válido",
+            "description": "El saldo inicial debe ser mayor que cero."
+        },
+        "gameLoaded": {
+            "title": "Juego Cargado",
+            "description": "¡Bienvenido de nuevo, {{name}}! Tu saldo es de ${{balance}}."
+        },
+        "loadFailed": {
+            "title": "Error al Cargar",
+            "corrupted": "No se pudieron cargar los datos de \"{{name}}\". Pueden estar corruptos.",
+            "noSave": "No se encontró ninguna partida guardada para el jugador \"{{name}}\"."
+        },
+        "gameSaved": {
+            "title": "¡Juego Guardado!",
+            "description": "Tu progreso para {{name}} ha sido guardado."
+        },
+        "newGame": {
+            "title": "Juego Nuevo",
+            "description": "Iniciando una nueva sesión. Introduce los detalles del jugador para comenzar."
+        }
+    }
+}

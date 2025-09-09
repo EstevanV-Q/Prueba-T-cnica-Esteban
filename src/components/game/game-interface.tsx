@@ -7,11 +7,13 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { CasinoChipIcon } from '@/components/icons';
-import { User, Wallet, Save, LogOut, PartyPopper, Frown } from 'lucide-react';
+import { User, Wallet, Save, LogOut, PartyPopper, Frown, Languages, Check } from 'lucide-react';
 import RouletteWheel from './roulette-wheel';
 import BettingControls from './betting-controls';
 import GameHistory from './game-history';
 import RouletteBoard from './roulette-board';
+import { useTranslation } from 'react-i18next';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
 interface GameInterfaceProps {
   playerName: string;
@@ -28,10 +30,11 @@ export default function GameInterface({ playerName, balance, onSave, onEnd, upda
   const [winnings, setWinnings] = useState(0);
   const [isResultModalOpen, setIsResultModalOpen] = useState(false);
   const [history, setHistory] = useState<RouletteNumber[]>([]);
+  const { t, i18n } = useTranslation();
 
   const handleSpin = (bet: Bet) => {
     if (bet.amount > balance) {
-      alert("You cannot bet more than your current balance.");
+      alert(t('gameInterface.betExceedsBalance'));
       return;
     }
     
@@ -90,8 +93,26 @@ export default function GameInterface({ playerName, balance, onSave, onEnd, upda
                 <span>${balance.toLocaleString()}</span>
             </div>
             <div className="flex gap-2">
-                <Button variant="outline" size="sm" onClick={onSave}><Save className="mr-2 h-4 w-4"/>Save</Button>
-                <Button variant="destructive" size="sm" onClick={onEnd}><LogOut className="mr-2 h-4 w-4"/>End Game</Button>
+                 <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                        <Button variant="outline" size="sm">
+                            <Languages className="mr-2 h-4 w-4" />
+                            {t('language.label')}
+                        </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent>
+                        <DropdownMenuItem onClick={() => i18n.changeLanguage('en')}>
+                            {i18n.language === 'en' && <Check className="mr-2 h-4 w-4" />}
+                            {t('language.english')}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => i18n.changeLanguage('es')}>
+                             {i18n.language === 'es' && <Check className="mr-2 h-4 w-4" />}
+                            {t('language.spanish')}
+                        </DropdownMenuItem>
+                    </DropdownMenuContent>
+                </DropdownMenu>
+                <Button variant="outline" size="sm" onClick={onSave}><Save className="mr-2 h-4 w-4"/>{t('gameInterface.save')}</Button>
+                <Button variant="destructive" size="sm" onClick={onEnd}><LogOut className="mr-2 h-4 w-4"/>{t('gameInterface.endGame')}</Button>
             </div>
         </div>
       </header>
@@ -100,7 +121,7 @@ export default function GameInterface({ playerName, balance, onSave, onEnd, upda
         <div className="lg:col-span-2 flex flex-col gap-8">
           <Card className="flex flex-col">
             <CardHeader>
-              <CardTitle className="font-headline text-2xl">Roulette Table</CardTitle>
+              <CardTitle className="font-headline text-2xl">{t('gameInterface.rouletteTable')}</CardTitle>
             </CardHeader>
             <CardContent className="flex-grow flex items-center justify-center">
               <RouletteWheel isSpinning={isSpinning} winningNumber={winningNumber} />
@@ -108,7 +129,7 @@ export default function GameInterface({ playerName, balance, onSave, onEnd, upda
           </Card>
           <Card>
             <CardHeader>
-                <CardTitle className="font-headline text-2xl">Board</CardTitle>
+                <CardTitle className="font-headline text-2xl">{t('gameInterface.board')}</CardTitle>
             </CardHeader>
             <CardContent>
                 <RouletteBoard
@@ -139,22 +160,22 @@ export default function GameInterface({ playerName, balance, onSave, onEnd, upda
                 </div>
             )}
             <DialogTitle className="text-center font-headline text-2xl mt-4">
-              {winnings > 0 ? 'Congratulations, You Won!' : 'Better Luck Next Time'}
+              {winnings > 0 ? t('results.winTitle') : t('results.lossTitle')}
             </DialogTitle>
             <DialogDescription className="text-center text-base">
-              The ball landed on <strong className={getResultColorClass()}>{winningNumber?.number} {winningNumber?.color}</strong>.
+              {t('results.ballLandedOn')} <strong className={getResultColorClass()}>{winningNumber?.number} {t(`colors.${winningNumber?.color}`)}</strong>.
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4 text-center">
-            <p>Your bet was ${lastBet?.amount.toLocaleString()} on <span className="font-semibold capitalize">{lastBet?.type === 'number' ? `number ${lastBet.value}` : `${lastBet?.value}`}</span>.</p>
+            <p>{t('results.yourBetWas', { amount: lastBet?.amount.toLocaleString() })} <span className="font-semibold capitalize">{lastBet?.type === 'number' ? `${t('results.betTypes.number')} ${lastBet.value}` : t(`results.betTypes.${lastBet?.value}`)}</span>.</p>
             {winnings > 0 ? (
-              <p className="text-lg font-bold text-green-400">You won ${winnings.toLocaleString()}!</p>
+              <p className="text-lg font-bold text-green-400">{t('results.youWon', { amount: winnings.toLocaleString() })}</p>
             ) : (
-              <p className="text-lg font-bold text-red-400">You lost ${lastBet?.amount.toLocaleString()}.</p>
+              <p className="text-lg font-bold text-red-400">{t('results.youLost', { amount: lastBet?.amount.toLocaleString() })}</p>
             )}
           </div>
           <DialogFooter>
-            <Button onClick={() => setIsResultModalOpen(false)} className="w-full">Continue Playing</Button>
+            <Button onClick={() => setIsResultModalOpen(false)} className="w-full">{t('results.continuePlaying')}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
