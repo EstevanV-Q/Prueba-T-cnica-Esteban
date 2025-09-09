@@ -106,10 +106,6 @@ export default function GameInterface({ playerName, balance, onSave, onEnd, upda
               <RouletteWheel isSpinning={isSpinning} winningNumber={winningNumber} />
             </CardContent>
           </Card>
-        </div>
-        
-        <div className="flex flex-col gap-8">
-          <BettingControls balance={balance} onSpin={handleSpin} isSpinning={isSpinning} />
           <Card>
             <CardHeader>
                 <CardTitle className="font-headline text-2xl">Board</CardTitle>
@@ -118,6 +114,10 @@ export default function GameInterface({ playerName, balance, onSave, onEnd, upda
                 <RouletteBoard onNumberSelect={() => {}} />
             </CardContent>
           </Card>
+        </div>
+        
+        <div className="flex flex-col gap-8">
+          <BettingControls balance={balance} onSpin={handleSpin} isSpinning={isSpinning} />
           <GameHistory history={history} />
         </div>
       </main>
